@@ -1,0 +1,66 @@
+name: Change Request
+description: Use this for features, refactors, cleanup, or fixes.
+title: "[Change]: "
+labels: ["needs-scope"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should change?
+      placeholder: "Example: Replace the old login form validation with the new shared validation helper."
+    validations:
+      required: true
+
+  - type: textarea
+    id: current-owner
+    attributes:
+      label: Current code owner
+      description: Which file, component, route, or function currently owns this behavior?
+      placeholder: "Example: src/features/auth/LoginForm.tsx"
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-files
+    attributes:
+      label: Files expected to change
+      placeholder: |
+        - src/features/auth/LoginForm.tsx
+        - src/features/auth/validation.ts
+    validations:
+      required: false
+
+  - type: textarea
+    id: replace-remove
+    attributes:
+      label: Old code to replace or remove
+      description: What should be deleted, replaced, or merged so we do not stack duplicate implementations?
+      placeholder: "Example: Remove the old validateLoginInput function after replacing its usage."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Risk level
+      options:
+        - low
+        - medium
+        - high
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: done
+    attributes:
+      label: Done checklist
+      options:
+        - label: Existing implementation has been found
+          required: true
+        - label: New code will replace old code instead of sitting beside it
+          required: true
+        - label: Cleanup/removal has been identified
+          required: true
+        - label: Verification plan is clear
+          required: true
